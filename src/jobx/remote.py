@@ -23,7 +23,7 @@ from collections.abc import Iterator
 from pathlib import Path, PurePosixPath
 from typing import IO, NoReturn
 
-from jobx.common import HIDDEN, MAX_SEND, RESULTS, Trouble, note, size
+from jobx.common import HIDDEN, MAX_SEND, RESULTS, Trouble, create, note, size
 from jobx.machines import Machine, machine
 
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".mypy_cache", ".pytest_cache", RESULTS}
@@ -340,14 +340,14 @@ def results_folder(top: Path, name: str) -> Path:
         raise Trouble(f"{base} is a link to another place; I won't put results there")
     base.mkdir(exist_ok=True)
     try:
-        with (base / ".gitignore").open("x", encoding="utf-8") as f:
-            f.write("*\n")
+        with create(base / ".gitignore") as f:
+            f.write(b"*\n")
     except FileExistsError:
         pass
     for again in range(1, 1000):
         into = base / (name if again == 1 else f"{name}-{again}")
         try:
-            into.with_name(into.name + ".log").open("x").close()
+            create(into.with_name(into.name + ".log")).close()
             into.mkdir()
             return into.resolve()
         except FileExistsError:

@@ -6,6 +6,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import IO
 
 HOME = Path(os.environ.get("JOBX_HOME") or Path.home() / ".jobx")
 HIDDEN = 0x08000000 if sys.platform == "win32" else 0  # CREATE_NO_WINDOW
@@ -43,3 +44,10 @@ def size(n: float) -> str:
 
 def job_name(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9_.-]+", "_", text).strip("_.-")[:40] or "job"
+
+
+def create(path: Path) -> IO[bytes]:
+    """Open a new file, and never one that a link leads to: Windows follows a link to a place where nothing is yet."""
+    if os.path.lexists(path):
+        raise FileExistsError(path)
+    return path.open("xb")

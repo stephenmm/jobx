@@ -79,7 +79,7 @@ def apply(tool: str, home: Path, on: bool) -> tuple[Path, str] | None:
     hook: Table = {"type": "command", "command": command(), "timeout": 15}
     if tool == "claude":
         path = home / ".claude/settings.json"
-        return path, change(path, "PreToolUse", {"matcher": "Bash|PowerShell|Monitor", "hooks": [hook]} if on else None)
+        return path, change(path, "PreToolUse", {"matcher": "Bash|PowerShell|Monitor|mcp__terminal__run_in_terminal", "hooks": [hook]} if on else None)
     if tool == "codex":
         path = home / ".codex/hooks.json"
         return path, change(path, "PreToolUse", {"matcher": "Bash", "hooks": [{**hook, "statusMessage": "Checking for heavy commands"}]} if on else None)

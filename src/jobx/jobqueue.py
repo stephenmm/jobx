@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import IO
 
-from jobx.common import HIDDEN, HOME, Trouble, amount, make_home, note
+from jobx.common import HIDDEN, HOME, Trouble, amount, create, make_home, note
 from jobx.machines import choose, configured, in_reality, look, never, on_paper
 
 if sys.platform == "win32":
@@ -247,7 +247,7 @@ def work(number: int) -> int:
         where = Path(job.folder, re.sub(r"%[jJ]", str(job.id), job.output).replace("%x", re.sub(r"[^\w.-]", "_", job.name)))
         try:
             where.parent.mkdir(parents=True, exist_ok=True)
-            with where.open("wb" if job.overwrite else "xb") as copy:
+            with where.open("wb") if job.overwrite else create(where) as copy:
                 copy.write(job.log.read_bytes())
         except FileExistsError:
             with open(job.log, "a", encoding="utf-8") as f:
