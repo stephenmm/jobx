@@ -1,0 +1,45 @@
+[project]
+name = "jobx"
+dynamic = ["version"]
+description = "Run heavy jobs through Slurm on whichever of your own machines has room, with enforced limits"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The jobx Authors" }]
+keywords = ["slurm", "lsf", "job-queue", "wsl", "resource-limits", "ai-agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.scripts]
+jobx = "jobx.cli:entry"
+
+[project.urls]
+Homepage = "https://github.com/stephenmm/jobx"
+
+[dependency-groups]
+dev = ["mypy", "pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/jobx/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "slurm", "docs"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
