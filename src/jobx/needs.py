@@ -155,7 +155,7 @@ def local_objections(script: Path | None, line: str, command: list[str], alone: 
         if not alone and (kind == ".sh" or line):
             return ["shell scripts and shell lines run on Linux"]
     elif kind in WINDOWS_KINDS or not line and (shutil.which(command[0]) or "").lower().endswith(".exe"):
-        return ["it is a Windows program; start it with a jobx on the Windows side"]
+        return ["it is a Windows program; from WSL, use jobx.exe, the jobx of Windows"]
     if not script and not line and not shutil.which(command[0]):
         return [f"it has no program called {command[0]}"]
     return []

@@ -133,6 +133,8 @@ partition or an account, are ignored.
   and `PYTHONPATH` from your shell, and basics such as `HOME`. Other variables, such as API keys, are not passed on.
 - **On Windows, memory means committed memory**, which can be higher than what Task Manager shows. If a job is stopped too early,
   ask for more.
+- **In WSL, `jobx` and `jobx.exe` are two installations.** `jobx.exe`, the one of Windows, also works from WSL and runs Windows
+  programs. For Linux programs in WSL, install jobx there as well. Both use the same Slurm, so they take each other into account.
 - **Graphics memory is not limited.** Jobs with `--gpu` take turns instead: one job per card.
 - Only programs started with jobx (or Slurm) are limited. It can't stop anything else from filling your memory.
 
